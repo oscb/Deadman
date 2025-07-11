@@ -1,0 +1,36 @@
+{
+  "configurations": [
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [
+        "--user",
+        "oscb",
+        "-t",
+        "0",
+        "--command",
+        "echo 'Hello, Deadman!'"
+      ],
+      "cwd": "${workspaceFolder:Deadman}",
+      "name": "Debug Deadman",
+      "program": "${workspaceFolder:Deadman}/.build/debug/Deadman",
+      "preLaunchTask": "swift: Build Debug Deadman"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [
+        "--user",
+        "oscb",
+        "-t",
+        "0",
+        "--command",
+        "echo 'Hello, Deadman!'"
+      ],
+      "cwd": "${workspaceFolder:Deadman}",
+      "name": "Release Deadman",
+      "program": "${workspaceFolder:Deadman}/.build/release/Deadman",
+      "preLaunchTask": "swift: Build Release Deadman"
+    }
+  ]
+}
