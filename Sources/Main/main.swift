@@ -1,0 +1,3 @@
+import DeadmanLib
+
+Deadman.main()

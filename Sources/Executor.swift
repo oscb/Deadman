@@ -1,9 +1,9 @@
 import Foundation
 
-enum CommandExecutionError: Error, LocalizedError {
+public enum CommandExecutionError: Error, LocalizedError {
   case executionFailed(String)
 
-  var errorDescription: String? {
+  public var errorDescription: String? {
     switch self {
     case .executionFailed(let message):
       return "Command execution failed: \(message)"
@@ -11,7 +11,7 @@ enum CommandExecutionError: Error, LocalizedError {
   }
 }
 
-func executeCommand(command: String) throws -> String? {
+public func executeCommand(command: String) throws -> String? {
   let process = Process()
   let pipe = Pipe()
 

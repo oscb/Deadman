@@ -3,9 +3,9 @@ import AsyncHTTPClient
 import NIOCore
 import NIOFoundationCompat
 
-struct PushoverClient {
+public struct PushoverClient {
 
-  enum PushoverError: Error {
+  public enum PushoverError: Error {
     case requestEncodingFailed(Error)
     case apiError(statusCode: Int, responseBody: String, errors: [String]?)
     case badResponse(Error)
@@ -28,7 +28,7 @@ struct PushoverClient {
     }
   }
 
-  struct Request: Encodable {
+  public struct Request: Encodable {
     let token: String
     let user: String
     let message: String
@@ -36,7 +36,7 @@ struct PushoverClient {
     let url: String?
     let urlTitle: String?
 
-    init(token: String, user: String, message: String, title: String? = nil, url: String? = nil, urlTitle: String? = nil) {
+    public init(token: String, user: String, message: String, title: String? = nil, url: String? = nil, urlTitle: String? = nil) {
       self.token = token
       self.user = user
       self.message = message
@@ -52,7 +52,9 @@ struct PushoverClient {
     let request: String?
   }
 
-  func notify(_ notification: Request) async throws {
+  public init() {}
+
+  public func notify(_ notification: Request) async throws {
     var request = HTTPClientRequest(url: "https://api.pushover.net/1/messages.json")
     request.method = .POST
     request.headers.add(name: "Content-Type", value: "application/json")

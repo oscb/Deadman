@@ -1,10 +1,10 @@
 import Foundation
 
-enum LastLogError: Error, LocalizedError {
+public enum LastLogError: Error, LocalizedError {
   case failedToCalculateCutoffDate
   case failedToRetrieveLastLoginDate(String)
 
-  var errorDescription: String? {
+  public var errorDescription: String? {
     switch self {
     case .failedToCalculateCutoffDate:
       return "Failed to calculate cutoff date."
@@ -14,7 +14,7 @@ enum LastLogError: Error, LocalizedError {
   }
 }
 
-func getLastLog(forUser username: String) throws -> Date {
+public func getLastLog(forUser username: String) throws -> Date {
   let process = Process()
   let pipe = Pipe()
   let errorPipe = Pipe()
@@ -69,7 +69,7 @@ func getLastLog(forUser username: String) throws -> Date {
   }
 }
 
-func hasLoggedInWithin(loginDate: Date, component: Calendar.Component, value: Int) throws -> Bool {
+public func hasLoggedInWithin(loginDate: Date, component: Calendar.Component, value: Int) throws -> Bool {
   guard let cutoffDate = Calendar.current.date(byAdding: component, value: -value, to: Date()) else {
     throw LastLogError.failedToCalculateCutoffDate
   }

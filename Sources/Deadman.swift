@@ -2,7 +2,7 @@ import ArgumentParser
 import Foundation
 
 @main
-struct Deadman: AsyncParsableCommand {
+public struct Deadman: AsyncParsableCommand {
 
     @Option(name: .shortAndLong, help: "The user to check last login for")
     public var user: String
@@ -30,7 +30,9 @@ struct Deadman: AsyncParsableCommand {
         case user, dryRun, triggerThreshold, warningThreshold, command, pushoverToken, pushoverUser
     }
 
-    func run() async throws {
+    public init() {}
+
+    public func run() async throws {
       print("Dry run: \(dryRun)")
 
       var shouldTrigger = false
